@@ -33,3 +33,15 @@ For this laboratory activity, I really enjoyed modifying the UI of the app. I di
 
 Reflection:
 - I have learned a lot with displays which I will continue to remember.
+
+Laboratory 3: Discussion
+-
+For this laboratory activity, I created the profile screen and enjoyed it as if it really is my own FB app. I integrated the widgets into another screen by:
+
+- Reusing: Just like in the enhancement part, I imported the custom widgets like PostCard, CustomInformation, CustomButton, and CustomText into ProfileScreen, NewsFeedScreen, and NotificationScreen so I don't have to rewrite the same code.
+
+I have also encountered small challenges along the way:
+
+- Overflow and Couldn't scroll back: Having multiple posts inside a fixed height showed a yellow and black errors and stuck scrolling. I fixed this by using NestedScrollView with ListView inside the tabs so the whole profile scrolls smoothly.
+
+- The Empty Values: The empty strings caused me a small image error in the newsfeed screen. I updated the widgets to check whether a path is a web link, a local asset, or empty, showing a default person icon when blank.

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -8,7 +8,7 @@ class NewsFeedScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView(
       children: const [
-        NewsFeedCard(
+        PostCard(
           userName: 'Xiao',
           postContent: 'i am not the xiao in xiao lantern...',
           numOfLikes: 1000,
@@ -16,7 +16,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/xiao.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Arataki Itto',
           postContent: 'Me to Kujo Sara',
           numOfLikes: 200,
@@ -26,7 +26,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/itto.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Zhongli',
           postContent: 'Missing my son, Xiao :(',
           numOfLikes: 450,
@@ -34,7 +34,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/zhongli.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'BuZeng cHIlde',
           postContent: 'HAHAHAHAHAHAHA @Paimon',
           numOfLikes: 6767,
@@ -44,7 +44,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/childe.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Tsaritsa',
           postContent: 'LF Pyro Gnosis. DM if found.',
           numOfLikes: 12000,
@@ -54,7 +54,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/tsaritsa.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Nahida',
           postContent: 'Hello, @Tsaritsa. I saw your post regarding the Gnosis. I burned it...',
           numOfLikes: 999,
@@ -62,7 +62,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/nahida.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Hat Guy',
           postContent: 'PLS DO NOT HATE @Nahida. She did it to save the country.',
           numOfLikes: 567,
@@ -70,7 +70,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/wanderer.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Bente',
           postContent: 'MEETUP NOMI AT DILUC TAVERN',
           numOfLikes: 123,
@@ -80,7 +80,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/venti.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Detective Heizou',
           postContent: 'Please refrain from messaging me for concerns. If any, directly message my secretary. Thank you.',
           numOfLikes: 788,
@@ -88,7 +88,7 @@ class NewsFeedScreen extends StatelessWidget {
           profilePic: 'assets/images/heizou.jpg',
           currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Kazuha',
           postContent: 'May the breeze guide us through our journey....',
           numOfLikes: 954,

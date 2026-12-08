@@ -9,6 +9,24 @@ class NewsFeedScreen extends StatelessWidget {
     return ListView(
       children: const [
         PostCard(
+          userName: 'Alec',
+          postContent: 'Vote guys. Heart for JeoLee, Wow for NathLee.',
+          numOfLikes: 1998,
+          date: 'November 15, 2026',
+          profilePic: '',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
+        ),
+        PostCard(
+          userName: 'Varka',
+          postContent: 'I\'m going back to Mondstadt. I miss the wind there.',
+          numOfLikes: 2456,
+          hasImage: true,
+          postImage: 'https://i.pinimg.com/736x/a7/36/bf/a736bf88f7875c2fabc6a8e1197b3f0e.jpg',
+          date: 'November 17, 2026',
+          profilePic: 'https://i.pinimg.com/736x/46/cd/7d/46cd7dedc18122aa300c395973379f60.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
+        ),
+        PostCard(
           userName: 'Xiao',
           postContent: 'i am not the xiao in xiao lantern...',
           numOfLikes: 1000,

@@ -20,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> _appBarTitles = [
     'TeyvatGram',
     'Notifications',
-    'Profile',
+    'Michie',
   ];
 
   @override

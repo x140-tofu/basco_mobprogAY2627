@@ -18,6 +18,20 @@ class _NotificationScreenState extends State<NotificationScreen> {
       child: ListView(
         children: const [
           info.CustomInformation(
+            name: 'Alec',
+            post: 'Your Post',
+            description: 'Liked your post.',
+            profilePic: '',
+          ),
+          Divider(),
+          info.CustomInformation(
+            name: 'Varka',
+            post: 'Your Post',
+            description: 'Liked your post.',
+            profilePic: 'https://i.pinimg.com/736x/46/cd/7d/46cd7dedc18122aa300c395973379f60.jpg',
+          ),
+          Divider(),
+          info.CustomInformation(
             name: 'Xiao',
             post: 'Your Post',
             description: 'Liked your post.',

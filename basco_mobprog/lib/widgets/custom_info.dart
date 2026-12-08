@@ -28,7 +28,13 @@ class CustomInformation extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final String? leadingImage = profilePic ?? postImage;
+    final String? validProfilePic =
+        (profilePic != null && profilePic!.trim().isNotEmpty)
+            ? profilePic
+            : null;
+    final String? validPostImage =
+        (postImage != null && postImage!.trim().isNotEmpty) ? postImage : null;
+    final String? leadingImage = validProfilePic ?? validPostImage;
 
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
@@ -44,6 +50,12 @@ class CustomInformation extends StatelessWidget {
             CircleAvatar(
               radius: ScreenUtil().setSp(25),
               backgroundImage: _getImageProvider(leadingImage),
+            )
+          else
+            CircleAvatar(
+              radius: ScreenUtil().setSp(25),
+              backgroundColor: Colors.grey[300],
+              child: const Icon(Icons.person, color: Colors.white),
             ),
           SizedBox(
             width: ScreenUtil().setWidth(10),
@@ -72,19 +84,21 @@ class CustomInformation extends StatelessWidget {
               ],
             ),
           ),
-          if (profilePic != null && postImage != null) ...[
+          if (validProfilePic != null && validPostImage != null) ...[
             SizedBox(width: ScreenUtil().setWidth(8)),
             ClipRRect(
               borderRadius: BorderRadius.circular(ScreenUtil().setSp(6)),
-              child: postImage!.startsWith('http')
+              child: validPostImage.startsWith('http')
                   ? Image.network(
-                      postImage!,
+                      validPostImage,
                       width: ScreenUtil().setWidth(45),
                       height: ScreenUtil().setWidth(45),
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Icon(Icons.broken_image, size: 30),
                     )
                   : Image.asset(
-                      postImage!,
+                      validPostImage,
                       width: ScreenUtil().setWidth(45),
                       height: ScreenUtil().setWidth(45),
                       fit: BoxFit.cover,

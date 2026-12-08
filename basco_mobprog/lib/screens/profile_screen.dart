@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
- 
+
 import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
 import '../widgets/post_card.dart';
 import '../widgets/custom_text.dart';
- 
+
 import '../constants.dart';
- 
+
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
- 
+
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
- 
+
 class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
@@ -22,260 +22,296 @@ class _ProfileScreenState extends State<ProfileScreen> {
       length: 3,
       child: Container(
         color: Colors.white,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Stack(
-                clipBehavior: Clip.none,
-                children: [
-                  Container(
-                    height: 200,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      image: const DecorationImage(
-                        image: NetworkImage(
-                          'https://picsum.photos/id/1060/800/400',
-                        ),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: -50,
-                    left: ScreenUtil().setWidth(20),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        const CircleAvatar(
-                          radius: 50,
-                          backgroundImage: NetworkImage(
-                            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-                          ),
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 0,
-                          child: CircleAvatar(
-                            radius: 15,
-                            backgroundColor: Colors.grey[300],
-                            child: const Icon(
-                              Icons.camera_alt,
-                              size: 16,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: ScreenUtil().setHeight(55)),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: ScreenUtil().setWidth(20),
-                ),
+        child: NestedScrollView(
+          headerSliverBuilder: (context, innerBoxIsScrolled) {
+            return [
+              SliverToBoxAdapter(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(
-                      text: 'Cyrus Rj Robles',
-                      fontWeight: FontWeight.bold,
-                      fontSize: ScreenUtil().setSp(20),
-                      color: Colors.black,
-                    ),
-                    SizedBox(height: ScreenUtil().setHeight(5)),
-                    Row(
+                    Stack(
+                      clipBehavior: Clip.none,
                       children: [
-                        CustomText(
-                          text: '10K',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
+                        Container(
+                          height: 200,
+                          decoration: BoxDecoration(
+                            color: FB_LIGHT_PRIMARY,
+                            image: const DecorationImage(
+                              image: NetworkImage(
+                                'https://i.pinimg.com/736x/e8/f3/3b/e8f33bfb5883276c399fff5ee99da354.jpg',
+                              ),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
                         ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomText(
-                          text: 'followers',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
-                        Icon(
-                          Icons.circle,
-                          size: ScreenUtil().setSp(5),
-                          color: Colors.grey,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(5)),
-                        CustomText(
-                          text: '1',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomText(
-                          text: 'following',
-                          fontSize: ScreenUtil().setSp(15),
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w500,
+                        Positioned(
+                          bottom: -50,
+                          left: ScreenUtil().setWidth(20),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              const CircleAvatar(
+                                radius: 50,
+                                backgroundImage: AssetImage(
+                                  'assets/images/userProfile.jpg',
+                                ),
+                              ),
+                              Positioned(
+                                bottom: 0,
+                                right: 0,
+                                child: CircleAvatar(
+                                  radius: 15,
+                                  backgroundColor: Colors.grey[300],
+                                  child: const Icon(
+                                    Icons.camera_alt,
+                                    size: 16,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ],
                     ),
+                    SizedBox(height: ScreenUtil().setHeight(55)),
+                    Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: ScreenUtil().setWidth(20),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomText(
+                            text: 'Michelle Basco',
+                            fontWeight: FontWeight.bold,
+                            fontSize: ScreenUtil().setSp(20),
+                            color: Colors.black,
+                          ),
+                          SizedBox(height: ScreenUtil().setHeight(5)),
+                          Row(
+                            children: [
+                              CustomText(
+                                text: '14.3K',
+                                fontSize: ScreenUtil().setSp(15),
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(5)),
+                              CustomText(
+                                text: 'followers',
+                                fontSize: ScreenUtil().setSp(15),
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w500,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(8)),
+                              Icon(
+                                Icons.circle,
+                                size: ScreenUtil().setSp(5),
+                                color: Colors.grey,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(8)),
+                              CustomText(
+                                text: '670',
+                                fontSize: ScreenUtil().setSp(15),
+                                color: Colors.black,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(5)),
+                              CustomText(
+                                text: 'following',
+                                fontSize: ScreenUtil().setSp(15),
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: ScreenUtil().setHeight(10)),
+                          Row(
+                            children: [
+                              CustomButton(
+                                buttonName: 'Follow',
+                                onPressed: () {},
+                              ),
+                              SizedBox(width: ScreenUtil().setWidth(10)),
+                              CustomButton(
+                                buttonName: 'Message',
+                                onPressed: () {},
+                                buttonType: 'outlined',
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
                     SizedBox(height: ScreenUtil().setHeight(10)),
-                    Row(
-                      children: [
-                        CustomButton(buttonName: 'Follow', onPressed: () {}),
-                        SizedBox(width: ScreenUtil().setWidth(10)),
-                        CustomButton(
-                          buttonName: 'Message',
-                          onPressed: () {},
-                          buttonType: 'outlined',
+                    TabBar(
+                      indicatorColor: FB_DARK_PRIMARY,
+                      tabs: [
+                        Tab(
+                          child: CustomText(
+                            text: 'Posts',
+                            fontSize: ScreenUtil().setSp(15),
+                            color: Colors.black,
+                          ),
+                        ),
+                        Tab(
+                          child: CustomText(
+                            text: 'About',
+                            fontSize: ScreenUtil().setSp(15),
+                            color: Colors.black,
+                          ),
+                        ),
+                        Tab(
+                          child: CustomText(
+                            text: 'Photos',
+                            fontSize: ScreenUtil().setSp(15),
+                            color: Colors.black,
+                          ),
                         ),
                       ],
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: ScreenUtil().setHeight(10)),
-              TabBar(
-                indicatorColor: FB_DARK_PRIMARY,
-                tabs: [
-                  Tab(
-                    child: CustomText(
-                      text: 'Posts',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                    ),
-                  ),
-                  Tab(
-                    child: CustomText(
-                      text: 'About',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                    ),
-                  ),
-                  Tab(
-                    child: CustomText(
-                      text: 'Photos',
-                      fontSize: ScreenUtil().setSp(15),
-                      color: Colors.black,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(
-                height: ScreenUtil().setHeight(1400),
-                child: TabBarView(children: [_posts(), _about(), _photos()]),
-              ),
+            ];
+          },
+          body: TabBarView(
+            children: [
+              _posts(),
+              _about(),
+              _photos(),
             ],
           ),
         ),
       ),
     );
   }
- 
+
   Widget _posts() {
-    return Column(
-      children: [
+    return ListView(
+      padding: EdgeInsets.zero,
+      children: const [
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Kamusta',
-          numOfLikes: 100,
-          date: 'October 11',
-          profilePic:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-          currentUserProfilePic:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+          userName: 'Michelle Basco',
+          postContent: 'Super pretty talaga sa Snezhnaya, pero mas maganda pa rin ako.',
+          numOfLikes: 1211,
+          date: 'December 8',
+          profilePic: 'assets/images/userProfile.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Exploring Flutter network images and custom widgets!',
-          numOfLikes: 100,
-          date: 'October 11',
-          profilePic:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
-          postImage: 'https://picsum.photos/id/237/600/400',
-          currentUserProfilePic:
-              'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl-2.jpg',
+          userName: 'Michelle Basco',
+          postContent: 'Miss ko na asawa k guys...',
+          numOfLikes: 2512,
+          date: 'December 5',
+          profilePic: 'assets/images/userProfile.jpg',
+          postImage: 'assets/images/post1.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
         PostCard(
-          userName: 'Cyrus Rj Robles',
-          postContent: 'Testing local asset image in PostCard.',
-          numOfLikes: 100,
-          date: 'October 11',
-          profilePic: 'assets/images/owl.jpg',
-          postImage: 'assets/images/owl.jpg',
-          currentUserProfilePic: 'assets/images/owl.jpg',
+          userName: 'Michelle Basco',
+          postContent: 'merry xmas guysess',
+          numOfLikes: 3107,
+          date: 'December 3',
+          profilePic: 'assets/images/userProfile.jpg',
+          postImage: 'assets/images/post2.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
+        ),
+        PostCard(
+          userName: 'Michelle Basco',
+          postContent: 'WARAHEL ang haba pla ng mga archon quest ngayon...',
+          numOfLikes: 890,
+          date: 'November 30',
+          profilePic: 'assets/images/userProfile.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
+        ),
+        PostCard(
+          userName: 'Michelle Basco',
+          postContent: 'pst poge d2 ang tingin..',
+          numOfLikes: 1876,
+          date: 'November 28',
+          profilePic: 'assets/images/userProfile.jpg',
+          postImage: 'assets/images/post3.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
+        ),
+        PostCard(
+          userName: 'Michelle Basco',
+          postContent: 'HAHAHAHSHSHS KHIT CNU TLGA MARINIG YON AALIS EH',
+          numOfLikes: 1029,
+          date: 'November 20',
+          profilePic: 'assets/images/userProfile.jpg',
+          postImage: 'assets/images/post4.jpg',
+          currentUserProfilePic: 'assets/images/userProfile.jpg',
         ),
       ],
     );
   }
- 
+
   Widget _about() {
-    return Column(
+    return ListView(
+      padding: EdgeInsets.zero,
       children: [
         CustomInformation(
-          name: 'Works',
-          post: 'Krusty Crab',
-          description: 'Description',
-          postImage: 'https://picsum.photos/id/1062/200/200',
+          name: 'Works at',
+          post: 'Sa Puso Mo',
+          description: 'Sa Puso Mo Lang Forever',
+          icon: Icon(Icons.work, size: ScreenUtil().setSp(30), color: FB_PRIMARY),
         ),
         CustomInformation(
-          name: 'Graduated',
-          post: 'National University',
-          description: 'BSIT MWA',
-          postImage: 'assets/images/NUCCITLogo_Black.png',
+          name: 'Currently in',
+          post: 'Pasay City',
+          description: 'Philippines',
+          icon: Icon(Icons.location_on, size: ScreenUtil().setSp(30), color: FB_PRIMARY),
         ),
         CustomInformation(
-          name: 'In a relationship',
-          post: 'Manila',
-          description: 'since 2001',
-          postImage: 'assets/images/NUCCITLogo_Black.png',
-          icon: Icon(Icons.favorite, size: ScreenUtil().setSp(35)),
+          name: 'Favorite Game',
+          post: 'Genshin Impact',
+          description: 'Playing since 2020',
+          icon: Icon(Icons.videogame_asset, size: ScreenUtil().setSp(30), color: FB_PRIMARY),
+        ),
+        CustomInformation(
+          name: 'In a Relationship with',
+          post: 'Alec',
+          description: 'Since June 2026',
+          icon: Icon(Icons.favorite, size: ScreenUtil().setSp(30), color: FB_PRIMARY),
         ),
       ],
     );
   }
- 
+
   Widget _photos() {
     return GridView.count(
-      primary: false,
       padding: const EdgeInsets.all(20),
       crossAxisSpacing: 10,
       mainAxisSpacing: 10,
       crossAxisCount: 2,
       children: <Widget>[
-        Image.network(
-          'https://picsum.photos/id/237/400/400',
-          fit: BoxFit.cover,
-        ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[100],
-          child: Image.network(
-            'https://picsum.photos/id/1025/400/400',
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            'assets/images/post1.jpg',
             fit: BoxFit.cover,
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.teal[200],
-            image: const DecorationImage(
-              image: NetworkImage(
-                'https://picsum.photos/id/1074/400/400',
-              ),
-              fit: BoxFit.cover,
-            ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            'assets/images/post2.jpg',
+            fit: BoxFit.cover,
           ),
         ),
-        Container(
-          padding: const EdgeInsets.all(8),
-          color: Colors.teal[300],
-          child: Image.network(
-            'https://flutter.github.io/assets-for-api-docs/assets/widgets/owl.jpg',
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            'assets/images/post3.jpg',
+            fit: BoxFit.cover,
+          ),
+        ),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: Image.asset(
+            'assets/images/post4.jpg',
             fit: BoxFit.cover,
           ),
         ),

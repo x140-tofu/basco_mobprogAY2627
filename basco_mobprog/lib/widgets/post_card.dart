@@ -21,20 +21,34 @@ class PostCard extends StatelessWidget {
     this.hasImage = false,
     this.postImage,
     required this.date,
-    required this.profilePic,
-    required this.currentUserProfilePic,
+    this.profilePic = '',
+    this.currentUserProfilePic = '',
   });
 
-  ImageProvider _getImageProvider(String path) {
-    return path.startsWith('http')
-        ? NetworkImage(path)
-        : AssetImage(path) as ImageProvider;
+  Widget _buildAvatar(String? path, {required double radius}) {
+    final bool hasValidPath = path != null && path.trim().isNotEmpty;
+    if (!hasValidPath) {
+      return CircleAvatar(
+        radius: radius,
+        backgroundColor: Colors.grey[300],
+        child: Icon(Icons.person, color: Colors.white, size: radius * 1.2),
+      );
+    }
+    return CircleAvatar(
+      radius: radius,
+      backgroundImage: path.startsWith('http')
+          ? NetworkImage(path)
+          : AssetImage(path) as ImageProvider,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final bool showImage = hasImage || postImage != null;
-    final String imageToDisplay = postImage ?? 'assets/images/catmeme.png';
+    final bool hasValidPostImage =
+        postImage != null && postImage!.trim().isNotEmpty;
+    final bool showImage = hasImage || hasValidPostImage;
+    final String imageToDisplay =
+        hasValidPostImage ? postImage! : 'assets/images/catmeme.png';
 
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
@@ -46,10 +60,7 @@ class PostCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 20,
-                  backgroundImage: _getImageProvider(profilePic),
-                ),
+                _buildAvatar(profilePic, radius: 20),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),
@@ -101,6 +112,12 @@ class PostCard extends StatelessWidget {
                       width: double.infinity,
                       height: ScreenUtil().setHeight(300),
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                        'assets/images/catmeme.png',
+                        width: double.infinity,
+                        height: ScreenUtil().setHeight(300),
+                        fit: BoxFit.cover,
+                      ),
                     )
                   : Image.asset(
                       imageToDisplay,
@@ -153,10 +170,7 @@ class PostCard extends StatelessWidget {
             ),
             Row(
               children: [
-                CircleAvatar(
-                  radius: 15,
-                  backgroundImage: _getImageProvider(currentUserProfilePic),
-                ),
+                _buildAvatar(currentUserProfilePic, radius: 15),
                 SizedBox(
                   width: ScreenUtil().setWidth(10),
                 ),

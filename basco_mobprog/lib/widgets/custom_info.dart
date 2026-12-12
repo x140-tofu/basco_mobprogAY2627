@@ -1,4 +1,5 @@
 import '../widgets/custom_text.dart';
+import '../screens/detail_screen.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -11,6 +12,9 @@ class CustomInformation extends StatelessWidget {
     this.profilePic,
     this.postImage,
     this.icon,
+    this.atProfile = false,
+    this.date = '',
+    this.numOfLikes = 0,
   });
 
   final String name;
@@ -19,6 +23,9 @@ class CustomInformation extends StatelessWidget {
   final String? profilePic;
   final String? postImage;
   final Widget? icon;
+  final bool atProfile;
+  final String date;
+  final int numOfLikes;
 
   ImageProvider _getImageProvider(String path) {
     return path.startsWith('http')
@@ -38,76 +45,107 @@ class CustomInformation extends StatelessWidget {
 
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
-      child: Row(
-        children: [
-          if (icon != null)
+      child: InkWell(
+        onTap: () {
+          if (atProfile) {
+            print('');
+          } else {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => DetailScreen(
+                  userName: name,
+                  postContent: description,
+                  date: date,
+                  numOfLikes: numOfLikes,
+                  imageUrl: postImage ?? '',
+                  profileImageUrl: profilePic ?? '',
+                ),
+              ),
+            );
+          }
+        },
+        child: Row(
+          children: [
+            if (icon != null)
+              SizedBox(
+                width: ScreenUtil().setSp(50),
+                height: ScreenUtil().setSp(50),
+                child: Center(child: icon!),
+              )
+            else if (leadingImage != null)
+              CircleAvatar(
+                radius: ScreenUtil().setSp(25),
+                backgroundImage: _getImageProvider(leadingImage),
+              )
+            else
+              CircleAvatar(
+                radius: ScreenUtil().setSp(25),
+                backgroundColor: Colors.grey[300],
+                child: const Icon(Icons.person, color: Colors.white),
+              ),
             SizedBox(
-              width: ScreenUtil().setSp(50),
-              height: ScreenUtil().setSp(50),
-              child: Center(child: icon!),
-            )
-          else if (leadingImage != null)
-            CircleAvatar(
-              radius: ScreenUtil().setSp(25),
-              backgroundImage: _getImageProvider(leadingImage),
-            )
-          else
-            CircleAvatar(
-              radius: ScreenUtil().setSp(25),
-              backgroundColor: Colors.grey[300],
-              child: const Icon(Icons.person, color: Colors.white),
+              width: ScreenUtil().setWidth(10),
             ),
-          SizedBox(
-            width: ScreenUtil().setWidth(10),
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomText(
-                  text: name,
-                  fontSize: ScreenUtil().setSp(20),
-                  color: Colors.black,
-                  fontWeight: FontWeight.w800,
-                ),
-                CustomText(
-                  text: post,
-                  fontSize: ScreenUtil().setSp(13),
-                  color: Colors.black,
-                ),
-                CustomText(
-                  text: description,
-                  fontSize: ScreenUtil().setSp(12),
-                  color: Colors.black,
-                  fontStyle: FontStyle.italic,
-                ),
-              ],
-            ),
-          ),
-          if (validProfilePic != null && validPostImage != null) ...[
-            SizedBox(width: ScreenUtil().setWidth(8)),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(ScreenUtil().setSp(6)),
-              child: validPostImage.startsWith('http')
-                  ? Image.network(
-                      validPostImage,
-                      width: ScreenUtil().setWidth(45),
-                      height: ScreenUtil().setWidth(45),
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) =>
-                          const Icon(Icons.broken_image, size: 30),
-                    )
-                  : Image.asset(
-                      validPostImage,
-                      width: ScreenUtil().setWidth(45),
-                      height: ScreenUtil().setWidth(45),
-                      fit: BoxFit.cover,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CustomText(
+                    text: name,
+                    fontSize: ScreenUtil().setSp(20),
+                    color: Colors.black,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  CustomText(
+                    text: post,
+                    fontSize: ScreenUtil().setSp(13),
+                    color: Colors.black,
+                  ),
+                  CustomText(
+                    text: description,
+                    fontSize: ScreenUtil().setSp(12),
+                    color: Colors.black,
+                    fontStyle: FontStyle.italic,
+                  ),
+                  if (date.trim().isNotEmpty) ...[
+                    SizedBox(
+                      height: ScreenUtil().setHeight(5),
                     ),
+                    CustomText(
+                      text: date,
+                      fontSize: ScreenUtil().setSp(12),
+                      color: Colors.grey.shade400,
+                    ),
+                  ],
+                ],
+              ),
             ),
-            SizedBox(width: ScreenUtil().setWidth(8)),
+            if (validProfilePic != null && validPostImage != null) ...[
+              SizedBox(width: ScreenUtil().setWidth(8)),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(ScreenUtil().setSp(6)),
+                child: validPostImage.startsWith('http')
+                    ? Image.network(
+                        validPostImage,
+                        width: ScreenUtil().setWidth(45),
+                        height: ScreenUtil().setWidth(45),
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) =>
+                            const Icon(Icons.broken_image, size: 30),
+                      )
+                    : Image.asset(
+                        validPostImage,
+                        width: ScreenUtil().setWidth(45),
+                        height: ScreenUtil().setWidth(45),
+                        fit: BoxFit.cover,
+                      ),
+              ),
+              SizedBox(width: ScreenUtil().setWidth(8)),
+            ],
+            const Icon(Icons.more_horiz),
           ],
-          const Icon(Icons.more_horiz),
-        ],
+        ),
       ),
     );
   }

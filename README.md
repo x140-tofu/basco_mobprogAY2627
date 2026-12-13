@@ -45,3 +45,18 @@ I have also encountered small challenges along the way:
 - Overflow and Couldn't scroll back: Having multiple posts inside a fixed height showed a yellow and black errors and stuck scrolling. I fixed this by using NestedScrollView with ListView inside the tabs so the whole profile scrolls smoothly.
 
 - The Empty Values: The empty strings caused me a small image error in the newsfeed screen. I updated the widgets to check whether a path is a web link, a local asset, or empty, showing a default person icon when blank.
+
+Laboratory 4: Discussion
+-
+For this laboratory activity, I enjoyed making the app feel more interactive like I can click on posts and notifications to view their full details and interact with the like button. During this activity, I learned the differences between navigation methods and constructors in Flutter:
+
+- The namedRoutes and Navigation using MaterialApp: `namedRoutes` lists all screens inside `MaterialApp` using route names (like `'/detail'`) and opens them with `Navigator.pushNamed()`, passing data through `arguments`. On the other hand, `Navigator.push()` with `MaterialPageRoute` opens the next screen directly when tapped (like in `PostCard` and `CustomInformation`) and lets us pass data straight through its parameters.
+- The Default Constructor and Named Constructor: A default constructor uses the exact class name (like `DetailScreen({...})`) to create the widget and pass values using `{named}` or positional parameters. On the other hand, a named constructor (like `ClassName.custom(...)`) gives a class other specific ways to be created with preset values.
+
+I have also encountered small challenges along the way:
+
+- File and Parameter not matching on DetailScreen: At first, `detail_screen.dart` still had old starter code that did not match the parameters being passed from `PostCard` and `CustomInformation`, which caused errors. Updating `DetailScreen` with the correct parameter names and running `flutter clean` fixed the issue.
+- Directing Notifications to my own posts: Tapping my notifications just showed the people's name instead of my post details. I fixed this by passing my post caption, image, date, and like count into `DetailScreen` while keeping the people's avatar (or default person icon when empty) in the notification list.
+
+Reflection:
+- I now have a clearer understanding of how screen navigation, state updates with `setState()`, and passing data through constructors work together in Flutter.

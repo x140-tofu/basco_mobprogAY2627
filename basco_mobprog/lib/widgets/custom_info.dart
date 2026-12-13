@@ -15,6 +15,8 @@ class CustomInformation extends StatelessWidget {
     this.atProfile = false,
     this.date = '',
     this.numOfLikes = 0,
+    this.postOwnerName = 'Michelle Basco',
+    this.postOwnerProfilePic = 'assets/images/profile.jpg', // match your profile pic path
   });
 
   final String name;
@@ -26,6 +28,8 @@ class CustomInformation extends StatelessWidget {
   final bool atProfile;
   final String date;
   final int numOfLikes;
+  final String postOwnerName;
+  final String postOwnerProfilePic;
 
   ImageProvider _getImageProvider(String path) {
     return path.startsWith('http')
@@ -41,25 +45,22 @@ class CustomInformation extends StatelessWidget {
             : null;
     final String? validPostImage =
         (postImage != null && postImage!.trim().isNotEmpty) ? postImage : null;
-    final String? leadingImage = validProfilePic ?? validPostImage;
 
     return Container(
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: InkWell(
         onTap: () {
-          if (atProfile) {
-            print('');
-          } else {
+          if (!atProfile) {
             Navigator.push(
               context,
               MaterialPageRoute(
                 builder: (context) => DetailScreen(
-                  userName: name,
-                  postContent: description,
+                  userName: postOwnerName,
+                  postContent: post,
                   date: date,
                   numOfLikes: numOfLikes,
-                  imageUrl: postImage ?? '',
-                  profileImageUrl: profilePic ?? '',
+                  imageUrl: validPostImage ?? '',
+                  profileImageUrl: postOwnerProfilePic,
                 ),
               ),
             );
@@ -73,10 +74,10 @@ class CustomInformation extends StatelessWidget {
                 height: ScreenUtil().setSp(50),
                 child: Center(child: icon!),
               )
-            else if (leadingImage != null)
+            else if (validProfilePic != null)
               CircleAvatar(
                 radius: ScreenUtil().setSp(25),
-                backgroundImage: _getImageProvider(leadingImage),
+                backgroundImage: _getImageProvider(validProfilePic),
               )
             else
               CircleAvatar(
@@ -98,7 +99,7 @@ class CustomInformation extends StatelessWidget {
                     fontWeight: FontWeight.w800,
                   ),
                   CustomText(
-                    text: post,
+                    text: atProfile ? post : 'Posted: $post',
                     fontSize: ScreenUtil().setSp(13),
                     color: Colors.black,
                   ),
@@ -121,7 +122,7 @@ class CustomInformation extends StatelessWidget {
                 ],
               ),
             ),
-            if (validProfilePic != null && validPostImage != null) ...[
+            if (validPostImage != null) ...[
               SizedBox(width: ScreenUtil().setWidth(8)),
               ClipRRect(
                 borderRadius: BorderRadius.circular(ScreenUtil().setSp(6)),

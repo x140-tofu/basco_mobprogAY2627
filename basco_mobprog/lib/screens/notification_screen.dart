@@ -25,7 +25,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             post:
                 'Super pretty talaga sa Snezhnaya, pero mas maganda pa rin ako.',
             description: 'Liked your post.',
-            profilePic: '', // Person icon fallback for Enhancement 2
+            profilePic: '',
             date: 'December 8',
             numOfLikes: 1211,
             postOwnerName: _myName,
@@ -121,7 +121,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             post: 'Added you',
             description: 'Active 58m ago',
             profilePic: 'assets/images/kazuha.jpg',
-            atProfile: true, // Prevents opening DetailScreen for friend request
+            atProfile: true,
           ),
           Divider(),
           info.CustomInformation(

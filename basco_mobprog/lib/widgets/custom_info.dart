@@ -16,7 +16,7 @@ class CustomInformation extends StatelessWidget {
     this.date = '',
     this.numOfLikes = 0,
     this.postOwnerName = 'Michelle Basco',
-    this.postOwnerProfilePic = 'assets/images/profile.jpg', // match your profile pic path
+    this.postOwnerProfilePic = 'assets/images/profile.jpg',
   });
 
   final String name;
